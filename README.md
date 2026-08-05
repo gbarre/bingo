@@ -51,8 +51,11 @@ graine courte encodée dans l'URL (`#/g/K7F2QX`).
   offerte.
 - Poids lourds (ils ne circulent pas tout le temps).
 - Zone : autoroute / nationale / ville.
-- Région, pour les enseignes et les départements de plaque.
 - Durée du trajet, qui calibre la difficulté globale.
+
+Pas d'option de région : elle imposerait de répéter dans le fichier les
+départements et les enseignes déjà listés globalement. Les plaques sont donc
+tirées dans les 95 départements, ce qui rend le critère volontairement rare.
 
 ### Score
 

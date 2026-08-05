@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { load } from 'js-yaml';
 
 import { analyserCatalogue } from './catalogue';
@@ -24,9 +24,6 @@ export class CriteresService {
   readonly catalogue = this._catalogue.asReadonly();
   readonly erreur = this._erreur.asReadonly();
   readonly chargement = this._chargement.asReadonly();
-
-  /** Régions proposées dans l'écran de configuration. */
-  readonly regions = computed(() => this._catalogue()?.regions ?? []);
 
   private promesse: Promise<Catalogue> | null = null;
 

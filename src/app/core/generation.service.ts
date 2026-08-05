@@ -32,7 +32,7 @@ export class ErreurGeneration extends Error {
 @Injectable({ providedIn: 'root' })
 export class GenerationService {
   genererGrille(catalogue: Catalogue, graine: string, options: OptionsPartie): Grille {
-    const listes = this.listesDeRegion(catalogue, options.region);
+    const listes = catalogue.listes;
     const eligibles = this.filtrer(catalogue, listes, options);
     const nombreCases = nombreDeTirages(options.taille);
 
@@ -51,18 +51,9 @@ export class GenerationService {
     return { graine, options, taille: options.taille, cases, reserve, totalPoints };
   }
 
-  /** Listes globales, surchargées par celles de la région choisie. */
-  private listesDeRegion(
-    catalogue: Catalogue,
-    regionId: string,
-  ): Record<string, readonly string[]> {
-    const region = catalogue.regions.find((candidate) => candidate.id === regionId);
-    return { ...catalogue.listes, ...(region?.listes ?? {}) };
-  }
-
   private filtrer(
     catalogue: Catalogue,
-    listes: Record<string, readonly string[]>,
+    listes: Readonly<Record<string, readonly string[]>>,
     options: OptionsPartie,
   ): Critere[] {
     const tags = tagsActifs(options);
@@ -182,7 +173,7 @@ class Tirage {
   constructor(
     private readonly rng: Prng,
     private readonly criteres: readonly Critere[],
-    private readonly listes: Record<string, readonly string[]>,
+    private readonly listes: Readonly<Record<string, readonly string[]>>,
   ) {
     // poids = 6 - rareté : un critère courant sort plus souvent qu'un critère rare.
     this.poids = criteres.map((critere) => 6 - critere.rarete);

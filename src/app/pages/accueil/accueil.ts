@@ -28,7 +28,6 @@ export class Accueil {
 
   protected readonly chargement = this.criteres.chargement;
   protected readonly erreurCatalogue = this.criteres.erreur;
-  protected readonly regions = this.criteres.regions;
 
   protected readonly options = signal<OptionsPartie>(this.optionsInitiales());
   protected readonly graineSaisie = signal('');
@@ -57,10 +56,6 @@ export class Accueil {
   protected majZone(valeur: string): void {
     const zone = ZONES.find((candidate) => candidate === valeur);
     this.majOptions({ zone: zone ?? TOUTES });
-  }
-
-  protected majRegion(valeur: string): void {
-    this.majOptions({ region: valeur });
   }
 
   protected majDuree(valeur: string): void {
@@ -116,7 +111,6 @@ export class Accueil {
     return {
       taille: (taille ?? OPTIONS_PAR_DEFAUT.taille) as Taille,
       zone: (zone ?? OPTIONS_PAR_DEFAUT.zone) as Zone | typeof TOUTES,
-      region: typeof partiel.region === 'string' ? partiel.region : OPTIONS_PAR_DEFAUT.region,
       poidsLourds:
         typeof partiel.poidsLourds === 'boolean'
           ? partiel.poidsLourds

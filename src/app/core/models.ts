@@ -38,18 +38,10 @@ export interface Quota {
   readonly max: number;
 }
 
-/** Région : surcharge certaines listes (plaques, enseignes locales…). */
-export interface Region {
-  readonly id: string;
-  readonly nom: string;
-  readonly listes: Readonly<Record<string, readonly string[]>>;
-}
-
 /** Contenu validé de `criteres.yaml`. */
 export interface Catalogue {
   readonly version: number;
   readonly listes: Readonly<Record<string, readonly string[]>>;
-  readonly regions: readonly Region[];
   readonly criteres: readonly Critere[];
   readonly quotas: Readonly<Record<string, Quota>>;
 }
@@ -61,7 +53,6 @@ export const TOUTES = 'toutes';
 export interface OptionsPartie {
   readonly taille: Taille;
   readonly zone: Zone | typeof TOUTES;
-  readonly region: string;
   readonly poidsLourds: boolean;
   /** Durée du trajet en minutes ; calibre la difficulté. */
   readonly dureeMinutes: number;

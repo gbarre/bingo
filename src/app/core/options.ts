@@ -11,7 +11,6 @@ import { OptionsPartie, TAILLES, Taille, TOUTES, Zone, ZONES } from './models';
 export const OPTIONS_PAR_DEFAUT: OptionsPartie = {
   taille: 4,
   zone: TOUTES,
-  region: TOUTES,
   poidsLourds: true,
   dureeMinutes: 90,
 };
@@ -26,7 +25,6 @@ export function serialiserOptions(options: OptionsPartie): string {
   return [
     `t${options.taille}`,
     `z${options.zone}`,
-    `r${options.region}`,
     `p${options.poidsLourds ? 1 : 0}`,
     `d${options.dureeMinutes}`,
   ].join('|');
@@ -37,7 +35,6 @@ export function versParametres(options: OptionsPartie): Record<string, string> {
   return {
     t: String(options.taille),
     z: options.zone,
-    r: options.region,
     p: options.poidsLourds ? '1' : '0',
     d: String(options.dureeMinutes),
   };
@@ -48,7 +45,6 @@ export function depuisParametres(parametres: Record<string, string | undefined>)
   return {
     taille: lireTaille(parametres['t']),
     zone: lireZone(parametres['z']),
-    region: lireRegion(parametres['r']),
     poidsLourds: parametres['p'] === undefined ? OPTIONS_PAR_DEFAUT.poidsLourds : parametres['p'] === '1',
     dureeMinutes: lireDuree(parametres['d']),
   };
@@ -94,10 +90,6 @@ function lireTaille(valeur: string | undefined): Taille {
 
 function lireZone(valeur: string | undefined): Zone | typeof TOUTES {
   return ZONES.find((zone) => zone === valeur) ?? OPTIONS_PAR_DEFAUT.zone;
-}
-
-function lireRegion(valeur: string | undefined): string {
-  return valeur && /^[a-z0-9-]{1,32}$/.test(valeur) ? valeur : OPTIONS_PAR_DEFAUT.region;
 }
 
 function lireDuree(valeur: string | undefined): number {

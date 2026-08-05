@@ -1,4 +1,4 @@
-import { Catalogue, Critere, Quota, Rarete, Region, Zone, ZONES } from './models';
+import { Catalogue, Critere, Quota, Rarete, Zone, ZONES } from './models';
 
 /**
  * Validation du YAML chargé au runtime.
@@ -24,11 +24,10 @@ export function analyserCatalogue(brut: unknown): Catalogue {
   }
 
   const listes = lireListes(racine['listes'], 'listes');
-  const regions = lireRegions(racine['regions']);
-  const criteres = lireCriteres(racine['criteres'], listes, regions);
+  const criteres = lireCriteres(racine['criteres'], listes);
   const quotas = lireQuotas(racine['quotas'], criteres);
 
-  return { version, listes, regions, criteres, quotas };
+  return { version, listes, criteres, quotas };
 }
 
 function lireListes(brut: unknown, chemin: string): Record<string, readonly string[]> {
@@ -51,27 +50,9 @@ function lireListes(brut: unknown, chemin: string): Record<string, readonly stri
   return listes;
 }
 
-function lireRegions(brut: unknown): readonly Region[] {
-  if (brut === undefined || brut === null) {
-    return [];
-  }
-  const source = objet(brut, 'regions');
-  return Object.entries(source).map(([id, valeur]) => {
-    const region = objet(valeur, `regions.${id}`);
-    const nom = region['nom'];
-    if (typeof nom !== 'string' || nom.length === 0) {
-      throw new ErreurCatalogue(`regions.${id}.nom`, 'chaîne attendue');
-    }
-    const listes =
-      region['listes'] === undefined ? {} : lireListes(region['listes'], `regions.${id}.listes`);
-    return { id, nom, listes };
-  });
-}
-
 function lireCriteres(
   brut: unknown,
   listes: Record<string, readonly string[]>,
-  regions: readonly Region[],
 ): readonly Critere[] {
   if (!Array.isArray(brut) || brut.length === 0) {
     throw new ErreurCatalogue('criteres', 'tableau non vide attendu');
@@ -111,7 +92,7 @@ function lireCriteres(
       throw new ErreurCatalogue(`${chemin}.icone`, 'chaîne attendue');
     }
 
-    const variables = lireVariables(critere['variables'], chemin, listes, regions);
+    const variables = lireVariables(critere['variables'], chemin, listes);
     verifierModele(modele, variables, chemin);
 
     return {
@@ -131,7 +112,6 @@ function lireVariables(
   brut: unknown,
   chemin: string,
   listes: Record<string, readonly string[]>,
-  regions: readonly Region[],
 ): Record<string, string> {
   if (brut === undefined || brut === null) {
     return {};
@@ -142,9 +122,7 @@ function lireVariables(
     if (typeof liste !== 'string') {
       throw new ErreurCatalogue(`${chemin}.variables.${nom}`, 'nom de liste attendu');
     }
-    const connue =
-      Object.hasOwn(listes, liste) || regions.some((region) => Object.hasOwn(region.listes, liste));
-    if (!connue) {
+    if (!Object.hasOwn(listes, liste)) {
       throw new ErreurCatalogue(`${chemin}.variables.${nom}`, `liste inconnue « ${liste} »`);
     }
     variables[nom] = liste;

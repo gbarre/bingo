@@ -14,16 +14,16 @@ import {
 
 describe('options', () => {
   it('sérialise de façon canonique', () => {
-    expect(serialiserOptions(OPTIONS_PAR_DEFAUT)).toBe('t4|ztoutes|rtoutes|p1|d90');
+    expect(serialiserOptions(OPTIONS_PAR_DEFAUT)).toBe('t4|ztoutes|p1|d90');
   });
 
   it('fait un aller-retour par les paramètres d’URL', () => {
-    const options = { ...OPTIONS_PAR_DEFAUT, taille: 5, zone: 'ville', region: 'bretagne' } as const;
+    const options = { ...OPTIONS_PAR_DEFAUT, taille: 5, zone: 'ville' } as const;
     expect(depuisParametres(versParametres(options))).toEqual(options);
   });
 
   it('retombe sur les valeurs par défaut si un paramètre est aberrant', () => {
-    expect(depuisParametres({ t: '7', z: 'mer', r: '../etc', d: 'abc' })).toEqual(
+    expect(depuisParametres({ t: '7', z: 'mer', d: 'abc' })).toEqual(
       OPTIONS_PAR_DEFAUT,
     );
   });

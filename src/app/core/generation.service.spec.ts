@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { analyserCatalogue } from './catalogue';
 import { ErreurGeneration, GenerationService } from './generation.service';
-import { Catalogue, OptionsPartie, TOUTES } from './models';
+import { Catalogue, OptionsPartie } from './models';
 import { OPTIONS_PAR_DEFAUT } from './options';
 
 const YAML = `
@@ -14,11 +14,6 @@ listes:
   departements: ["29", "56", "75", "13", "59", "69", "33", "44"]
   pays: [D, B, CH, NL, E]
   petroliers: [Total, Avia, Esso, BP, Shell]
-regions:
-  bretagne:
-    nom: Bretagne
-    listes:
-      departements: ["22", "29", "35", "56", "44"]
 criteres:
   - id: voiture-marque-couleur
     modele: "Une {marque} {couleur}"
@@ -212,19 +207,6 @@ describe('GenerationService', () => {
     expect(grille.cases.every((caseGrille) => caseGrille.points <= 3)).toBe(true);
   });
 
-  it('utilise les départements de la région choisie', () => {
-    const grille = service.genererGrille(catalogue, 'k7f2qx', {
-      ...OPTIONS,
-      taille: 5,
-      region: 'bretagne',
-    });
-    const plaques = grille.cases.filter((caseGrille) => caseGrille.critereId === 'plaque-departement');
-    expect(plaques.length).toBeGreaterThan(0);
-    for (const plaque of plaques) {
-      expect(plaque.libelle).toMatch(/^Une plaque du (22|29|35|56)$/);
-    }
-  });
-
   it('compte les points comme la somme des raretés', () => {
     const grille = service.genererGrille(catalogue, 'k7f2qx', OPTIONS);
     const somme = grille.cases.reduce((total, caseGrille) => total + caseGrille.points, 0);
@@ -246,7 +228,6 @@ describe('GenerationService', () => {
         ...OPTIONS,
         taille: 5,
         zone: 'ville',
-        region: TOUTES,
         poidsLourds: false,
         dureeMinutes: 30,
       }),

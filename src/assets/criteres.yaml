@@ -206,29 +206,6 @@ listes:
     - Ikea
     - Décathlon
 
-# Une région surcharge certaines listes : plaques du coin, enseignes locales.
-regions:
-  bretagne:
-    nom: Bretagne
-    listes:
-      departements: ["22", "29", "35", "56", "44"]
-      enseignes: [Super U, Brit Hotel, Roi de la Galette, Décathlon]
-  ile-de-france:
-    nom: Île-de-France
-    listes:
-      departements: ["75", "77", "78", "91", "92", "93", "94", "95"]
-      enseignes: [Franprix, Monoprix, Ikea, Décathlon]
-  auvergne-rhone-alpes:
-    nom: Auvergne-Rhône-Alpes
-    listes:
-      departements: ["01", "38", "42", "63", "69", "73", "74"]
-      enseignes: [Casino, Intersport, Ikea, Décathlon]
-  occitanie:
-    nom: Occitanie
-    listes:
-      departements: ["09", "11", "30", "31", "34", "66", "81"]
-      enseignes: [Intermarché, Gifi, Décathlon, Ikea]
-
 criteres:
   # --- Véhicules ---------------------------------------------------------
   - id: voiture-marque-couleur

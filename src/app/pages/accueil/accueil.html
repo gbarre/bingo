@@ -39,19 +39,6 @@
   </div>
 
   <div class="champ">
-    <label for="region">Région</label>
-    <select id="region" (change)="majRegion($any($event.target).value)">
-      <option [value]="toutes" [selected]="options().region === toutes">Toute la France</option>
-      @for (region of regions(); track region.id) {
-        <option [value]="region.id" [selected]="region.id === options().region">
-          {{ region.nom }}
-        </option>
-      }
-    </select>
-    <p class="doux">Ajuste les départements de plaque et les enseignes.</p>
-  </div>
-
-  <div class="champ">
     <label for="duree">Durée du trajet</label>
     <select id="duree" (change)="majDuree($any($event.target).value)">
       @for (duree of durees; track duree) {
