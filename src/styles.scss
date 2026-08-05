@@ -1,0 +1,140 @@
+/* Styles globaux : mobile first, thème clair par défaut, sombre à la demande. */
+
+:root {
+  --fond: #f4f6fb;
+  --fond-carte: #ffffff;
+  --fond-entete: rgb(244 246 251 / 85%);
+  --texte: #131722;
+  --texte-doux: #59617a;
+  --bordure: #d8deec;
+  --accent: #2f5bd0;
+  --accent-texte: #ffffff;
+  --succes: #1f7a4d;
+  --succes-fond: #d6f2e2;
+  --alerte: #a3341f;
+
+  color-scheme: light;
+}
+
+:root[data-theme='sombre'] {
+  --fond: #12161f;
+  --fond-carte: #1b2130;
+  --fond-entete: rgb(18 22 31 / 85%);
+  --texte: #e8ecf7;
+  --texte-doux: #9aa4bd;
+  --bordure: #2c3546;
+  --accent: #6b93ff;
+  --accent-texte: #0d1119;
+  --succes: #6ee7a8;
+  --succes-fond: #17392a;
+  --alerte: #ff9b85;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.carte {
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.85rem;
+  margin-bottom: 1rem;
+  background: var(--fond-carte);
+}
+
+.bouton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.7rem;
+  background: var(--fond-carte);
+  font-weight: 600;
+  gap: 0.4rem;
+}
+
+.bouton--principal {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-texte);
+}
+
+.bouton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.doux {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.erreur {
+  padding: 0.75rem 1rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.7rem;
+  color: var(--alerte);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

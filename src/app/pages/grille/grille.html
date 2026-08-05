@@ -1,0 +1,113 @@
+@if (erreurCatalogue(); as erreur) {
+  <p class="erreur" role="alert">{{ erreur }}</p>
+} @else if (erreurGrille(); as erreur) {
+  <p class="erreur" role="alert">{{ erreur }}</p>
+  <p><a routerLink="/">Revenir à la configuration</a></p>
+} @else if (chargement() || !grille()) {
+  <p class="doux">Chargement de la grille…</p>
+} @else {
+  <section class="tableau-bord carte">
+    <div class="score">
+      <strong>{{ score() }}</strong>
+      <span class="doux">/ {{ totalPoints() }} points</span>
+    </div>
+    <div class="graine">
+      <span class="doux">graine</span>
+      <code>{{ graine() }}</code>
+    </div>
+    <p class="doux etat" aria-live="polite">
+      @if (grillePleine()) {
+        Grille pleine, bravo !
+      } @else if (bingos() > 0) {
+        {{ bingos() }} ligne(s) complète(s)
+      } @else {
+        Cochez une case dès que vous voyez l'élément.
+      }
+    </p>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="bouton" (click)="basculerPartage()">
+      <span aria-hidden="true">🔗</span> Partager
+    </button>
+    <button
+      type="button"
+      class="bouton"
+      [class.bouton--principal]="modeJoker()"
+      [disabled]="!jokerDisponible()"
+      (click)="basculerModeJoker()"
+    >
+      <span aria-hidden="true">🃏</span>
+      @if (jokerDisponible()) {
+        Joker
+      } @else {
+        Joker utilisé
+      }
+    </button>
+    @if (wakeLock.disponible) {
+      <button
+        type="button"
+        class="bouton"
+        [attr.aria-pressed]="wakeLock.actif()"
+        (click)="basculerWakeLock()"
+      >
+        <span aria-hidden="true">{{ wakeLock.actif() ? '💡' : '🌑' }}</span> Écran
+      </button>
+    }
+    <button type="button" class="bouton" (click)="recommencer()">
+      <span aria-hidden="true">↺</span> Rejouer
+    </button>
+  </div>
+
+  @if (modeJoker()) {
+    <p class="consigne" role="status">
+      Touchez la case à remplacer. Un seul joker par partie.
+    </p>
+  }
+
+  @if (partageOuvert()) {
+    <section class="carte partage">
+      <h2>Partager cette grille</h2>
+      <p class="doux">
+        Même graine, mêmes options : la grille est identique sur tous les téléphones.
+      </p>
+      <app-qr-code class="qr" [valeur]="urlPartage()" />
+      <p class="lien"><a [href]="urlPartage()">{{ urlPartage() }}</a></p>
+      <div class="actions">
+        <button type="button" class="bouton bouton--principal" (click)="partager()">
+          Partager le lien
+        </button>
+        <button type="button" class="bouton" (click)="copierLien()">Copier</button>
+      </div>
+    </section>
+  }
+
+  <div
+    [class]="'grille grille--' + grille()!.taille"
+    role="group"
+    aria-label="Grille de bingo"
+    [style.--taille]="grille()!.taille"
+  >
+    @for (caseGrille of cases(); track caseGrille.cle + $index; let index = $index) {
+      <button
+        type="button"
+        class="case"
+        [class.case--cochee]="cochees().has(index)"
+        [class.case--gagnante]="gagnantes().has(index)"
+        [class.case--offerte]="caseGrille.offerte"
+        [attr.aria-pressed]="cochees().has(index)"
+        [disabled]="caseGrille.offerte"
+        (click)="basculerCase(index)"
+      >
+        <span class="icone" aria-hidden="true">{{ caseGrille.icone }}</span>
+        <span class="libelle">{{ caseGrille.libelle }}</span>
+        @if (!caseGrille.offerte) {
+          <span class="points">{{ caseGrille.points }} pt</span>
+        }
+      </button>
+    }
+  </div>
+
+  <p class="doux" aria-live="polite">{{ message() }}</p>
+  <p><a routerLink="/">Nouvelle grille</a></p>
+}

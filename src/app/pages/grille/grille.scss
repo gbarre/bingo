@@ -1,0 +1,151 @@
+.tableau-bord {
+  display: grid;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  grid-template-columns: 1fr auto;
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+
+  strong {
+    font-size: 1.75rem;
+  }
+}
+
+.graine {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+
+  code {
+    font-family: ui-monospace, 'SF Mono', menlo, monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+.etat {
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.consigne {
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed var(--accent);
+  border-radius: 0.7rem;
+  margin: 0 0 1rem;
+}
+
+.partage {
+  .qr {
+    width: min(14rem, 60%);
+    margin: 0.5rem auto;
+  }
+
+  .lien {
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+  }
+}
+
+.grille {
+  display: grid;
+  margin-bottom: 1rem;
+  gap: 0.4rem;
+  grid-template-columns: repeat(var(--taille), minmax(0, 1fr));
+}
+
+.case {
+  display: flex;
+  min-height: 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.3rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.6rem;
+  background: var(--fond-carte);
+  gap: 0.15rem;
+  text-align: center;
+  transition: background-color 120ms ease, transform 120ms ease;
+
+  .icone {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .libelle {
+    overflow-wrap: break-word;
+    font-size: 0.72rem;
+    hyphens: auto;
+    line-height: 1.15;
+  }
+
+  .points {
+    color: var(--texte-doux);
+    font-size: 0.65rem;
+  }
+}
+
+.case--cochee {
+  border-color: var(--succes);
+  background: var(--succes-fond);
+  color: var(--succes);
+
+  .libelle {
+    text-decoration: line-through;
+  }
+
+  .points {
+    color: inherit;
+  }
+}
+
+.case--gagnante {
+  border-width: 2px;
+  transform: scale(1.02);
+}
+
+.case--offerte {
+  border-style: dashed;
+  cursor: default;
+  opacity: 0.85;
+}
+
+/* Cinq colonnes sur un téléphone : les libellés doivent rétrécir pour ne pas
+   se couper au milieu des mots. */
+.grille--5 .case {
+  padding: 0.3rem 0.15rem;
+
+  .icone {
+    font-size: 1.2rem;
+  }
+
+  .libelle {
+    font-size: 0.6rem;
+  }
+}
+
+@media (width <= 26rem) {
+  .case {
+    min-height: 4.4rem;
+
+    .libelle {
+      font-size: 0.66rem;
+    }
+  }
+
+  .grille--5 .case .libelle {
+    font-size: 0.55rem;
+  }
+}

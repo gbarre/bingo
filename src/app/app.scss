@@ -1,0 +1,44 @@
+:host {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--bordure);
+  background: var(--fond-entete);
+  backdrop-filter: blur(8px);
+}
+
+.titre {
+  color: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.theme {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--fond-carte);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.contenu {
+  width: min(46rem, 100%);
+  flex: 1;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}

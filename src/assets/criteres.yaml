@@ -1,0 +1,421 @@
+---
+# Catalogue des critères du bingo des voitures.
+#
+# Ce fichier est lu au runtime : ajouter un critère est un simple commit, sans
+# rebuild du bundle. `rarete` va de 1 (très courant) à 5 (rare) et sert à la
+# fois au poids de tirage (poids = 6 - rarete) et au nombre de points.
+version: 1
+
+listes:
+  marques:
+    - Renault
+    - Peugeot
+    - Citroën
+    - Dacia
+    - Volkswagen
+    - Toyota
+    - Ford
+    - Fiat
+    - Tesla
+  couleurs:
+    - rouge
+    - bleue
+    - jaune
+    - verte
+    - blanche
+    - grise
+    - noire
+  petroliers:
+    - Total
+    - Avia
+    - Esso
+    - BP
+    - Shell
+    - Intermarché
+    - Leclerc
+  departements:
+    - "29"
+    - "56"
+    - "75"
+    - "13"
+    - "59"
+    - "69"
+    - "33"
+    - "44"
+  pays:
+    - D
+    - B
+    - CH
+    - NL
+    - E
+    - PL
+    - I
+    - L
+  lettres:
+    - A
+    - B
+    - C
+    - K
+    - W
+    - Z
+  animaux:
+    - vache
+    - cheval
+    - mouton
+    - héron
+  enseignes:
+    - McDonald's
+    - Buffalo Grill
+    - Ikea
+    - Décathlon
+
+# Une région surcharge certaines listes : plaques du coin, enseignes locales.
+regions:
+  bretagne:
+    nom: Bretagne
+    listes:
+      departements: ["22", "29", "35", "56", "44"]
+      enseignes: [Super U, Brit Hotel, Roi de la Galette, Décathlon]
+  ile-de-france:
+    nom: Île-de-France
+    listes:
+      departements: ["75", "77", "78", "91", "92", "93", "94", "95"]
+      enseignes: [Franprix, Monoprix, Ikea, Décathlon]
+  auvergne-rhone-alpes:
+    nom: Auvergne-Rhône-Alpes
+    listes:
+      departements: ["01", "38", "42", "63", "69", "73", "74"]
+      enseignes: [Casino, Intersport, Ikea, Décathlon]
+  occitanie:
+    nom: Occitanie
+    listes:
+      departements: ["09", "11", "30", "31", "34", "66", "81"]
+      enseignes: [Intermarché, Gifi, Décathlon, Ikea]
+
+criteres:
+  # --- Véhicules ---------------------------------------------------------
+  - id: voiture-marque-couleur
+    modele: "Une {marque} {couleur}"
+    variables:
+      marque: marques
+      couleur: couleurs
+    categorie: voiture
+    rarete: 2
+    icone: "🚗"
+
+  - id: cabriolet-ouvert
+    modele: "Un cabriolet capote ouverte"
+    categorie: voiture
+    rarete: 4
+    icone: "🚙"
+
+  - id: camping-car
+    modele: "Un camping-car"
+    categorie: voiture
+    rarete: 3
+    icone: "🚐"
+
+  - id: auto-ecole
+    modele: "Une voiture auto-école"
+    categorie: voiture
+    rarete: 3
+    zones: [nationale, ville]
+    icone: "🔰"
+
+  - id: taxi
+    modele: "Un taxi"
+    categorie: voiture
+    rarete: 3
+    zones: [ville, nationale]
+    icone: "🚕"
+
+  - id: vehicule-electrique
+    modele: "Une voiture électrique en charge"
+    categorie: voiture
+    rarete: 4
+    icone: "🔌"
+
+  - id: coffre-de-toit
+    modele: "Une voiture avec un coffre de toit"
+    categorie: voiture
+    rarete: 2
+    icone: "🧳"
+
+  - id: porte-velos
+    modele: "Une voiture avec un porte-vélos"
+    categorie: voiture
+    rarete: 3
+    icone: "🚲"
+
+  - id: caravane
+    modele: "Une caravane"
+    categorie: voiture
+    rarete: 3
+    zones: [autoroute, nationale]
+    icone: "🏕️"
+
+  - id: gendarmerie
+    modele: "Un véhicule de gendarmerie"
+    categorie: voiture
+    rarete: 4
+    icone: "🚓"
+
+  - id: depanneuse
+    modele: "Une dépanneuse"
+    categorie: voiture
+    rarete: 5
+    icone: "🛻"
+
+  - id: tracteur
+    modele: "Un tracteur"
+    categorie: voiture
+    rarete: 3
+    zones: [nationale, ville]
+    icone: "🚜"
+
+  - id: moto
+    modele: "Une moto"
+    categorie: voiture
+    rarete: 2
+    icone: "🏍️"
+
+  - id: chien-a-bord
+    modele: "Un chien dans une voiture"
+    categorie: voiture
+    rarete: 3
+    icone: "🐕"
+
+  - id: pompiers
+    modele: "Un véhicule de pompiers"
+    categorie: voiture
+    rarete: 4
+    icone: "🚒"
+
+  # --- Poids lourds ------------------------------------------------------
+  - id: camion-remorque-double
+    modele: "Un camion avec deux remorques"
+    categorie: poids-lourd
+    rarete: 5
+    tags: [poids-lourds]
+    icone: "🚛"
+
+  - id: camion-citerne
+    modele: "Un camion-citerne"
+    categorie: poids-lourd
+    rarete: 3
+    tags: [poids-lourds]
+    icone: "🛢️"
+
+  - id: camion-betaillere
+    modele: "Une bétaillère"
+    categorie: poids-lourd
+    rarete: 4
+    tags: [poids-lourds]
+    zones: [autoroute, nationale]
+    icone: "🐄"
+
+  - id: camion-porte-voitures
+    modele: "Un camion porte-voitures"
+    categorie: poids-lourd
+    rarete: 4
+    tags: [poids-lourds]
+    icone: "🚚"
+
+  - id: bus-scolaire
+    modele: "Un car de transport scolaire"
+    categorie: poids-lourd
+    rarete: 3
+    tags: [poids-lourds]
+    icone: "🚌"
+
+  # --- Plaques -----------------------------------------------------------
+  - id: plaque-departement
+    modele: "Une plaque du {departement}"
+    variables:
+      departement: departements
+    categorie: plaque
+    rarete: 4
+    icone: "🔢"
+
+  - id: plaque-etrangere
+    modele: "Une plaque étrangère ({pays})"
+    variables:
+      pays: pays
+    categorie: plaque
+    rarete: 4
+    icone: "🌍"
+
+  - id: plaque-ancien-format
+    modele: "Une plaque à l'ancien format (1234 AB 75)"
+    categorie: plaque
+    rarete: 5
+    icone: "🕰️"
+
+  - id: plaque-double-lettre
+    modele: "Une plaque commençant par {lettre}"
+    variables:
+      lettre: lettres
+    categorie: plaque
+    rarete: 3
+    icone: "🔤"
+
+  - id: plaque-verte
+    modele: "Une plaque verte (véhicule électrique)"
+    categorie: plaque
+    rarete: 3
+    icone: "🟩"
+
+  # --- Paysage -----------------------------------------------------------
+  - id: eolienne
+    modele: "Une éolienne"
+    categorie: paysage
+    rarete: 1
+    icone: "🌬️"
+
+  - id: chateau-eau
+    modele: "Un château d'eau"
+    categorie: paysage
+    rarete: 2
+    icone: "🗼"
+
+  - id: pylone-tht
+    modele: "Un pylône très haute tension"
+    categorie: paysage
+    rarete: 1
+    icone: "⚡"
+
+  - id: ferme-solaire
+    modele: "Une ferme solaire"
+    categorie: paysage
+    rarete: 4
+    zones: [autoroute, nationale]
+    icone: "☀️"
+
+  - id: clocher
+    modele: "Un clocher d'église"
+    categorie: paysage
+    rarete: 2
+    zones: [nationale, ville]
+    icone: "⛪"
+
+  - id: montgolfiere
+    modele: "Une montgolfière"
+    categorie: paysage
+    rarete: 5
+    icone: "🎈"
+
+  - id: animal-dans-un-champ
+    modele: "Un troupeau : {animal}"
+    variables:
+      animal: animaux
+    categorie: paysage
+    rarete: 3
+    zones: [autoroute, nationale]
+    icone: "🐑"
+
+  - id: pont-au-dessus-route
+    modele: "Un pont au-dessus de la route"
+    categorie: paysage
+    rarete: 1
+    zones: [autoroute, nationale]
+    icone: "🌉"
+
+  - id: plan-eau
+    modele: "Un lac ou un étang"
+    categorie: paysage
+    rarete: 2
+    icone: "🏞️"
+
+  - id: foret-de-sapins
+    modele: "Une forêt de sapins"
+    categorie: paysage
+    rarete: 2
+    icone: "🌲"
+
+  - id: panneau-ville
+    modele: "Un panneau d'entrée de ville"
+    categorie: paysage
+    rarete: 1
+    zones: [nationale, ville]
+    icone: "🪧"
+
+  # --- Infrastructure ----------------------------------------------------
+  - id: station-marque
+    modele: "Une station {petrolier}"
+    variables:
+      petrolier: petroliers
+    categorie: infrastructure
+    rarete: 3
+    zones: [autoroute, nationale]
+    icone: "⛽"
+
+  - id: aire-de-repos
+    modele: "Un panneau d'aire de repos"
+    categorie: infrastructure
+    rarete: 1
+    zones: [autoroute]
+    icone: "🅿️"
+
+  - id: radar
+    modele: "Un radar fixe"
+    categorie: infrastructure
+    rarete: 3
+    icone: "📷"
+
+  - id: peage
+    modele: "Un péage"
+    categorie: infrastructure
+    rarete: 3
+    zones: [autoroute]
+    icone: "🎫"
+
+  - id: enseigne-bord-de-route
+    modele: "Une enseigne {enseigne}"
+    variables:
+      enseigne: enseignes
+    categorie: infrastructure
+    rarete: 3
+    zones: [nationale, ville]
+    icone: "🏪"
+
+  - id: rond-point-fleuri
+    modele: "Un rond-point décoré"
+    categorie: infrastructure
+    rarete: 2
+    zones: [nationale, ville]
+    icone: "🌸"
+
+  - id: chantier
+    modele: "Un chantier avec des cônes"
+    categorie: infrastructure
+    rarete: 2
+    icone: "🚧"
+
+  - id: passage-a-niveau
+    modele: "Un passage à niveau"
+    categorie: infrastructure
+    rarete: 4
+    zones: [nationale, ville]
+    icone: "🚂"
+
+  - id: feu-tricolore
+    modele: "Un feu tricolore"
+    categorie: infrastructure
+    rarete: 1
+    zones: [ville, nationale]
+    icone: "🚦"
+
+  - id: antenne-relais
+    modele: "Une antenne relais"
+    categorie: infrastructure
+    rarete: 2
+    icone: "📡"
+
+# Les maximums laissent de la marge : une 5×5 dans une zone restreinte doit
+# rester remplissable.
+quotas:
+  voiture: {min: 3, max: 9}
+  poids-lourd: {min: 0, max: 4}
+  plaque: {min: 2, max: 5}
+  paysage: {min: 3, max: 8}
+  infrastructure: {min: 2, max: 7}

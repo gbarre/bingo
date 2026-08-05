@@ -1,0 +1,30 @@
+---
+name: CI
+
+# Les pull requests sont vérifiées sans toucher au déploiement : le workflow
+# Pages garde son propre groupe de concurrence.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run lint:md
+      - run: npm test
+      - run: npx ng build --configuration production --base-href "/bingo/"
