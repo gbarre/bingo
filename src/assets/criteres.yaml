@@ -17,6 +17,38 @@ listes:
     - Ford
     - Fiat
     - Tesla
+    - Seat
+    - Skoda
+    - Opel
+    - Audi
+    - BMW
+    - Mercedes
+    - BYD
+    - Nissan
+    - Hyundai
+    - Kia
+    - Suzuki
+    - Mini
+    - Jeep
+    - Land Rover
+    - Volvo
+    - Porsche
+    - Maserati
+    - Jaguar
+    - Bentley
+    - Rolls-Royce
+    - Lamborghini
+    - Ferrari
+    - Aston Martin
+    - Mitsubishi
+    - Alfa Romeo
+    - Subaru
+    - Smart
+    - Daihatsu
+    - Isuzu
+    - Chrysler
+    - Lancia
+    - Lexus
   couleurs:
     - rouge
     - bleue
@@ -25,23 +57,121 @@ listes:
     - blanche
     - grise
     - noire
+    - orange
+    - violette
+    - rose
+    - marron
+    - turquoise
+    - beige
+    - argentée
+    - dorée
   petroliers:
     - Total
     - Avia
-    - Esso
     - BP
     - Shell
     - Intermarché
     - Leclerc
+    - Carrefour
+    - Super U
+    - Auchan
   departements:
-    - "29"
-    - "56"
-    - "75"
+    - "01"
+    - "02"
+    - "03"
+    - "04"
+    - "05"
+    - "06"
+    - "07"
+    - "08"
+    - "09"
+    - "10"
+    - "11"
+    - "12"
     - "13"
-    - "59"
-    - "69"
+    - "14"
+    - "15"
+    - "16"
+    - "17"
+    - "18"
+    - "19"
+    - "2A"
+    - "2B"
+    - "21"
+    - "22"
+    - "23"
+    - "24"
+    - "25"
+    - "26"
+    - "27"
+    - "28"
+    - "29"
+    - "30"
+    - "31"
+    - "32"
     - "33"
+    - "34"
+    - "35"
+    - "36"
+    - "37"
+    - "38"
+    - "39"
+    - "40"
+    - "41"
+    - "42"
+    - "43"
     - "44"
+    - "45"
+    - "46"
+    - "47"
+    - "48"
+    - "49"
+    - "50"
+    - "51"
+    - "52"
+    - "53"
+    - "54"
+    - "55"
+    - "56"
+    - "57"
+    - "58"
+    - "59"
+    - "60"
+    - "61"
+    - "62"
+    - "63"
+    - "64"
+    - "65"
+    - "66"
+    - "67"
+    - "68"
+    - "69"
+    - "70"
+    - "71"
+    - "72"
+    - "73"
+    - "74"
+    - "75"
+    - "76"
+    - "77"
+    - "78"
+    - "79"
+    - "80"
+    - "81"
+    - "82"
+    - "83"
+    - "84"
+    - "85"
+    - "86"
+    - "87"
+    - "88"
+    - "89"
+    - "90"
+    - "91"
+    - "92"
+    - "93"
+    - "94"
+    - "95"
   pays:
     - D
     - B
@@ -49,23 +179,30 @@ listes:
     - NL
     - E
     - PL
+    - P
     - I
     - L
   lettres:
     - A
     - B
     - C
-    - K
-    - W
-    - Z
+    - D
+    - E
+    - F
+    - G
+    - H
   animaux:
     - vache
     - cheval
     - mouton
-    - héron
   enseignes:
     - McDonald's
+    - KFC
+    - Burger King
+    - Quick
     - Buffalo Grill
+    - Brioche Dorée
+    - Paul
     - Ikea
     - Décathlon
 
@@ -260,7 +397,7 @@ criteres:
     icone: "🔤"
 
   - id: plaque-verte
-    modele: "Une plaque verte (véhicule électrique)"
+    modele: "Une plaque verte"
     categorie: plaque
     rarete: 3
     icone: "🟩"
