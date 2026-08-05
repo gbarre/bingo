@@ -45,13 +45,22 @@
       }
     </button>
     @if (wakeLock.disponible) {
+      <!-- Le libellé annonce l'état courant ; aria-label annonce l'action, sinon
+           un lecteur d'écran lit l'inverse de ce que fait l'appui. -->
       <button
         type="button"
         class="bouton"
+        [class.bouton--actif]="wakeLock.actif()"
         [attr.aria-pressed]="wakeLock.actif()"
+        [attr.aria-label]="actionEcran()"
+        [title]="actionEcran()"
         (click)="basculerWakeLock()"
       >
-        <span aria-hidden="true">{{ wakeLock.actif() ? '💡' : '🌑' }}</span> Écran
+        @if (wakeLock.actif()) {
+          <span aria-hidden="true">💡</span> Écran allumé
+        } @else {
+          <span aria-hidden="true">💤</span> Veille normale
+        }
       </button>
     }
     <button type="button" class="bouton" (click)="recommencer()">

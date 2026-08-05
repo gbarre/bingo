@@ -144,6 +144,13 @@ export class Grille {
 
   protected readonly partageNatif = 'share' in navigator;
 
+  /** Action déclenchée par l'appui, par opposition à l'état affiché. */
+  protected readonly actionEcran = computed(() =>
+    this.wakeLock.actif()
+      ? "Laisser l'écran s'éteindre normalement"
+      : "Garder l'écran allumé pendant la partie",
+  );
+
   constructor() {
     void this.criteres.charger().catch(() => undefined);
 
