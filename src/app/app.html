@@ -1,0 +1,18 @@
+<header class="entete">
+  <a class="titre" routerLink="/">
+    <span aria-hidden="true">🚗</span>
+    Bingo des voitures
+  </a>
+  <button
+    type="button"
+    class="theme"
+    (click)="basculerTheme()"
+    [attr.aria-label]="theme() === 'sombre' ? 'Passer en thème clair' : 'Passer en thème sombre'"
+  >
+    <span aria-hidden="true">{{ theme() === 'sombre' ? '☀️' : '🌙' }}</span>
+  </button>
+</header>
+
+<main class="contenu">
+  <router-outlet />
+</main>

@@ -1,0 +1,69 @@
+.champ {
+  margin-bottom: 1rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--bordure);
+    border-radius: 0.6rem;
+    background: var(--fond);
+  }
+
+  .doux {
+    margin: 0.35rem 0 0;
+  }
+}
+
+.champ--case {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  input {
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: var(--accent);
+  }
+
+  label {
+    margin: 0;
+  }
+}
+
+.bouton--large {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.rejoindre {
+  display: flex;
+  gap: 0.5rem;
+
+  input {
+    min-width: 0;
+    flex: 1;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--bordure);
+    border-radius: 0.6rem;
+    background: var(--fond);
+    font-family: ui-monospace, 'SF Mono', menlo, monospace;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+  }
+}
+
+.visuellement-cache {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

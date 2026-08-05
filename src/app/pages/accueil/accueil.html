@@ -1,0 +1,112 @@
+<h1>Préparer une partie</h1>
+<p class="doux">
+  Chaque passager génère sa grille, ou rejoint celle du conducteur avec sa graine.
+  Tout fonctionne hors ligne, tunnels compris.
+</p>
+
+@if (erreurCatalogue(); as erreur) {
+  <p class="erreur" role="alert">{{ erreur }}</p>
+}
+
+<section class="carte">
+  <h2>Options</h2>
+
+  <div class="champ">
+    <label for="taille">Taille de la grille</label>
+    <select id="taille" (change)="majTaille($any($event.target).value)">
+      @for (taille of tailles; track taille) {
+        <option [value]="taille" [selected]="taille === options().taille">
+          {{ taille }}×{{ taille }}
+          @if (taille === 3) {
+            — enfants
+          }
+          @if (taille === 5) {
+            — case centrale offerte
+          }
+        </option>
+      }
+    </select>
+  </div>
+
+  <div class="champ">
+    <label for="zone">Zone</label>
+    <select id="zone" (change)="majZone($any($event.target).value)">
+      <option [value]="toutes" [selected]="options().zone === toutes">Toutes</option>
+      @for (zone of zones; track zone) {
+        <option [value]="zone" [selected]="zone === options().zone">{{ zone }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="champ">
+    <label for="duree">Durée du trajet</label>
+    <select id="duree" (change)="majDuree($any($event.target).value)">
+      @for (duree of durees; track duree) {
+        <option [value]="duree" [selected]="duree === options().dureeMinutes">
+          @if (duree < 60) {
+            {{ duree }} min
+          } @else {
+            {{ duree / 60 }} h
+          }
+        </option>
+      }
+    </select>
+    <p class="doux">Un trajet court écarte les critères les plus rares.</p>
+  </div>
+
+  <div class="champ champ--case">
+    <input
+      id="poids-lourds"
+      type="checkbox"
+      [checked]="options().poidsLourds"
+      (change)="majPoidsLourds($any($event.target).checked)"
+    />
+    <label for="poids-lourds">Inclure les poids lourds</label>
+  </div>
+
+  <button
+    type="button"
+    class="bouton bouton--principal bouton--large"
+    [disabled]="chargement()"
+    (click)="genererGrille()"
+  >
+    @if (chargement()) {
+      Chargement des critères…
+    } @else {
+      Générer une grille de {{ nombreCases() }} cases
+    }
+  </button>
+</section>
+
+<section class="carte">
+  <h2>Rejoindre une grille</h2>
+  <p class="doux">Saisissez la graine à 6 caractères annoncée par un autre passager.</p>
+  <div class="rejoindre">
+    <label class="visuellement-cache" for="graine">Graine</label>
+    <input
+      id="graine"
+      type="text"
+      inputmode="latin"
+      autocapitalize="characters"
+      autocomplete="off"
+      spellcheck="false"
+      maxlength="6"
+      placeholder="k7f2qx"
+      [value]="graineSaisie()"
+      (input)="graineSaisie.set($any($event.target).value)"
+    />
+    <button
+      type="button"
+      class="bouton"
+      [disabled]="!graineSaisieValide()"
+      (click)="rejoindreGrille()"
+    >
+      Ouvrir
+    </button>
+  </div>
+  <p class="doux">Les options ci-dessus sont appliquées : elles font partie de la grille.</p>
+</section>
+
+@if (dernierePartie(); as url) {
+  <p><a [href]="url">Reprendre la dernière partie</a></p>
+}

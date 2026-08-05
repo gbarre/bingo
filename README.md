@@ -51,8 +51,11 @@ graine courte encodée dans l'URL (`#/g/K7F2QX`).
   offerte.
 - Poids lourds (ils ne circulent pas tout le temps).
 - Zone : autoroute / nationale / ville.
-- Région, pour les enseignes et les départements de plaque.
 - Durée du trajet, qui calibre la difficulté globale.
+
+Pas d'option de région : elle imposerait de répéter dans le fichier les
+départements et les enseignes déjà listés globalement. Les plaques sont donc
+tirées dans les 95 départements, ce qui rend le critère volontairement rare.
 
 ### Score
 
@@ -204,6 +207,33 @@ Points d'attention :
 - Activer Pages en source « GitHub Actions » dans les réglages du dépôt.
 - Le `404.html` est indispensable même en routing hash, pour les accès directs
   à une sous-route.
+
+## Développement
+
+```sh
+npm ci
+npm start          # serveur de développement sur http://localhost:4200/
+npm test           # tests unitaires (vitest)
+npm run lint       # ESLint + @angular-eslint
+npm run lint:md    # markdownlint
+npm run build      # build de production dans dist/bingo/browser
+```
+
+Le service worker n'est actif qu'en build de production : pour tester le mode
+hors ligne, servir `dist/bingo/browser` plutôt que `npm start`.
+
+### Organisation du code
+
+| Chemin | Rôle |
+| --- | --- |
+| `src/app/core/alea.ts` | `hash32`, `mulberry32`, tirages pondérés |
+| `src/app/core/catalogue.ts` | validation du YAML chargé au runtime |
+| `src/app/core/generation.service.ts` | tirage de la grille, quotas, réserve |
+| `src/app/core/options.ts` | sérialisation des options (graine et URL) |
+| `src/app/core/progression.service.ts` | cases cochées et joker, `localStorage` |
+| `src/app/pages/accueil` | écran de configuration |
+| `src/app/pages/grille` | grille, score, joker, partage |
+| `src/assets/criteres.yaml` | catalogue des critères |
 
 ## Ordre de travail suggéré
 
